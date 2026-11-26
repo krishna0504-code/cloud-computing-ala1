@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assignment 1 – Cloud Deployment</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<header class="hero"><h1>Assignment 1: Cloud Web App Deployment</h1><p>Compute + storage on a cloud platform</p></header>
+<div class="nav"><a class="btn alt" href="../index.html">← Back to Home</a></div>
+<main class="wrap">
+<section class="box"><h2>🌐 Live Application</h2>
+<p>Deployed URL: <a href="https://YOUR-APP.onrender.com" target="_blank">https://YOUR-APP.onrender.com</a> <em>(replace with your link)</em></p>
+<a class="btn" href="https://YOUR-APP.onrender.com" target="_blank">Open Running App</a>
+<a class="btn alt" href="app/">View Source Code</a></section>
+<section class="box"><h2>📸 Screenshot of Running Application</h2>
+<img src="app/screenshots/running-app.png" alt="Running application screenshot"></section>
+<section class="box"><h2>🧾 Deployment Details</h2><div class="table-wrap"><table>
+<tr><th>Item</th><th>Details</th></tr>
+<tr><td>Cloud Platform</td><td>Render (App Service) – or AWS EC2</td></tr>
+<tr><td>Compute Service</td><td>Web Service, Python 3 + Gunicorn (free tier: 0.1 CPU / 512 MB RAM)</td></tr>
+<tr><td>Storage Service</td><td>SQLite database (notes.db); optional Render Disk / S3</td></tr>
+<tr><td>Framework</td><td>Flask (Python)</td></tr>
+<tr><td>Internet Access</td><td>Public HTTPS URL given by platform</td></tr>
+<tr><td>Resource Management</td><td>Dashboard metrics (CPU, memory), logs, auto-restart, env variables</td></tr>
+</table></div></section>
+<section class="box"><h2>🚀 Deployment Steps</h2><ol>
+<li>Push the <code>assignment1/app</code> code to GitHub.</li>
+<li>Create an account on render.com → New → Web Service.</li>
+<li>Connect the GitHub repo, set Root Directory = <code>assignment1/app</code>.</li>
+<li>Build Command: <code>pip install -r requirements.txt</code></li>
+<li>Start Command: <code>gunicorn app:app</code></li>
+<li>Click Deploy, then copy the public URL and test it.</li>
+<li>Check Metrics/Logs tab for resource usage.</li></ol></section>
+</main><footer>Cloud Computing ALA 1 · Assignment 1</footer>
+</body></html>
