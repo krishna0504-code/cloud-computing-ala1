@@ -5,7 +5,7 @@
 <header class="hero"><h1>Assignment 2: Virtualization with Docker</h1><p>Resource allocation and isolation between virtual instances</p></header>
 <div class="nav"><a class="btn alt" href="../index.html">← Back to Home</a></div>
 <main class="wrap">
-<section class="box"><h2>🎯 Objective</h2><p>Install a container-based environment (Docker), create three virtual instances, allocate CPU, memory and storage to each, and show that they are isolated from each other.</p>
+<section class="box"><h2> Objective</h2><p>Install a container-based environment (Docker), create three virtual instances, allocate CPU, memory and storage to each, and show that they are isolated from each other.</p>
 <a class="btn" href="Dockerfile">Dockerfile</a> <a class="btn alt" href="docker-compose.yml">docker-compose.yml</a> <a class="btn alt" href="commands.md">Commands</a> <a class="btn alt" href="site/index.html">Site file</a></section>
 <section class="box"><h2>⚙️ Docker Installation (Windows)</h2><ol>
 <li>Enable virtualization (Task Manager → Performance → CPU → Virtualization: Enabled).</li>
@@ -13,20 +13,20 @@
 <li>Restart the PC, open Docker Desktop and wait for the engine to start.</li>
 <li>Verify: <code>docker --version</code> and <code>docker run hello-world</code>.</li></ol>
 <figure><img src="screenshots/s1-docker-version.png" alt="Docker version" onerror="this.alt='Add screenshot: s1-docker-version.png'"></figure></section>
-<section class="box"><h2>🧱 Configuration</h2><p>One Dockerfile (nginx:alpine) is built three times using Docker Compose. Each instance has its own CPU and memory limit, its own storage volume, and runs on its own port.</p>
+<section class="box"><h2> Configuration</h2><p>One Dockerfile (nginx:alpine) is built three times using Docker Compose. Each instance has its own CPU and memory limit, its own storage volume, and runs on its own port.</p>
 <div class="table-wrap"><table><tr><th>Instance</th><th>CPU</th><th>Memory</th><th>Storage</th><th>Network</th><th>Port</th></tr>
 <tr><td>vm1</td><td>0.50</td><td>128 MB</td><td>volume data1</td><td>net-a</td><td>8081</td></tr>
 <tr><td>vm2</td><td>0.25</td><td>64 MB</td><td>volume data2</td><td>net-a</td><td>8082</td></tr>
 <tr><td>vm3</td><td>1.00</td><td>256 MB</td><td>volume data3</td><td>net-b</td><td>8083</td></tr></table></div></section>
-<section class="box"><h2>▶️ Creation and Execution</h2><pre>docker compose up -d --build
+<section class="box"><h2> Creation and Execution</h2><pre>docker compose up -d --build
 docker ps</pre>
 <figure><img src="screenshots/s2-docker-ps.png" alt="docker ps output" onerror="this.alt='Add screenshot: s2-docker-ps.png'"></figure>
 <figure><img src="screenshots/s3-browser.png" alt="Instances in browser" onerror="this.alt='Add screenshot: s3-browser.png'"></figure></section>
-<section class="box"><h2>📊 Resource Allocation</h2><pre>docker stats --no-stream
+<section class="box"><h2>Resource Allocation</h2><pre>docker stats --no-stream
 docker inspect vm1 --format "CPU={{.HostConfig.NanoCpus}} MEM={{.HostConfig.Memory}}"</pre>
 <p>The MEM LIMIT column in <code>docker stats</code> shows 128 MiB, 64 MiB and 256 MiB, which proves that memory is allocated per instance.</p>
 <figure><img src="screenshots/s4-docker-stats.png" alt="docker stats output" onerror="this.alt='Add screenshot: s4-docker-stats.png'"></figure></section>
-<section class="box"><h2>🔒 Isolation Between Instances</h2><pre>docker exec vm1 hostname
+<section class="box"><h2> Isolation Between Instances</h2><pre>docker exec vm1 hostname
 docker exec vm2 hostname
 docker exec vm1 ping -c 2 vm2      (works: same network)
 docker exec vm1 ping -c 2 vm3      (fails: different network)
@@ -34,6 +34,6 @@ docker exec vm1 sh -c "echo hello &gt; /data/file.txt"
 docker exec vm2 ls /data           (empty: separate storage)</pre>
 <ul><li>Each container has its own hostname and file system.</li><li>vm3 is on a different network, so vm1 cannot reach it.</li><li>Files written in vm1 are not visible in vm2.</li></ul>
 <figure><img src="screenshots/s5-isolation.png" alt="Isolation test" onerror="this.alt='Add screenshot: s5-isolation.png'"></figure></section>
-<section class="box"><h2>✅ Conclusion</h2><p>Containers share the host kernel but behave like separate machines, each with its own CPU, memory, storage and network. This makes them lighter and faster than full virtual machines.</p></section>
+<section class="box"><h2> Conclusion</h2><p>Containers share the host kernel but behave like separate machines, each with its own CPU, memory, storage and network. This makes them lighter and faster than full virtual machines.</p></section>
 </main><footer>Cloud Computing ALA 1 · Assignment 2</footer>
 </body></html>
